@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Player</title>
+</head>
+<body>
+    <input id="input" type="file"></input>
+    <div id="preview">
+        <video id="video" width="70%" height="70%" controls>
+            <source id="source" type="video/mp4" src="blob:http://127.0.0.1:5500/025584e1-b81c-4ea7-b6fc-d21efa111ec4"/>
+        </video>
+        <p id="test">url will output here.</p>
+    </div>
+
+    <script>
+        const video = document.getElementById("video");
+        const fileInput = document.querySelector('[type="file"]');
+        const source = document.getElementById('source');
+        const test = document.getElementById('test');
+
+        fileInput.addEventListener('change', () => {
+
+        const fr = new FileReader();
+
+        fr.readAsArrayBuffer(fileInput.files[0]);
+        
+        fr.addEventListener('load', () => {
+
+            const buffer = fr.result;
+            let videoBlob = new Blob([new Uint8Array(buffer)], { type: 'video/mp4' });
+            let url = window.URL.createObjectURL(videoBlob);
+            source.src = url;
+            test.textContent = url;
+            video.load();
+        })
+
+    });
+
+
+    </script>
+
+</body>
+</html>

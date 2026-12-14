@@ -1,2 +1,3 @@
 # video-player
-basic video player from file or url
+basic video player from file upload.
+

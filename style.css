@@ -1,3 +1,83 @@
-body, html {
-    background-color: gray;
+body,
+html {
+    font-family: 'Times New Roman', Times, serif;
+    background-color: #452336;
+    color: aliceblue;
+    margin: auto;
+    max-width: max-content;
+    justify-content: center;
+}
+
+input[type="file"] {
+    display: none;
+}
+
+button,
+.file-input {
+    font-family: "Times New Roman";
+    font-size: medium;
+    border: 2px solid #000;
+    background-color: #3c528e;
+    color: aliceblue;
+    padding: 6px 24px;
+    cursor: pointer;
+    margin: 0 10px;
+}
+
+button:hover,
+.file-input:hover {
+    background-color: color-mix(in srgb, #3c528e 100%, red 20%);
+}
+
+button:active,
+.file-input:active {
+    background-color: color-mix(in srgb, #3c528e 100%, red 40%);
+}
+
+#play-button {
+    max-width: max-content;
+    padding: auto;
+}
+
+#volume {
+    width: 50%;
+}
+
+#duration {
+    margin: 0;
+    width: 100%;
+}
+
+
+#preview,
+#file-select {
+    display: flex;
+    margin: auto;
+    max-width: fit-content;
+}
+
+#main {
+    display: block;
+    margin: auto;
+    max-width: fit-content;
+}
+
+#controls {
+    display: block;
+    margin: auto;
+}
+
+.media-control {
+    padding: 5%;
+    margin: auto;
+    display: block;
+    text-align: center;
+    min-width: max-content;
+}
+
+video {
+    background-color: black;
+    max-width: 90%;
+    margin: auto;
+    padding: 0;
 }

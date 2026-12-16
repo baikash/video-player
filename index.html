@@ -1,45 +1,74 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+    <meta author="baikash">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
     <title>Video Player</title>
 </head>
+
 <body>
-    <input id="input" type="file"></input>
-    <div id="preview">
-        <video id="video" width="70%" height="70%" controls>
-            <source id="source" type="video/mp4" src="blob:http://127.0.0.1:5500/025584e1-b81c-4ea7-b6fc-d21efa111ec4"/>
-        </video>
-        <p id="test">url will output here.</p>
+    <div id="main">
+        <p> Upload a file (mp4, ogg, or webm) to preview:</p>
+        <p id="output">File:</p>
     </div>
+    <div id="file-select">
+        <label class="file-input" for="input">Choose File</label>
+        <input id="input" type="file" accept="video/mp4, video/ogg, video/webm"></input>
+        <br>
+        <button id="submit">Upload</button>
+    </div>
+    <br>
+    <div id="preview">
+        <video id="video" controls>
+            <source class="video-source" type="video/mp4" src="" />
+            <source class="video-source" type="video/ogg" src="" />
+            <source class="video-source" type="video/webm" src="" />
+        </video>
+    </div>
+            <script>
+                const video = document.querySelector("video");
+                const fileInput = document.querySelector('[type="file"]');
+                const submit = document.getElementById('submit');
+                const sources = document.getElementsByClassName("video-source");
+                const fileOutput = document.getElementById('output');
 
-    <script>
-        const video = document.getElementById("video");
-        const fileInput = document.querySelector('[type="file"]');
-        const source = document.getElementById('source');
-        const test = document.getElementById('test');
+                fileInput.addEventListener('change', () => {
+                    fileOutput.innerHTML = "File: " + fileInput.files[0].name;
+                })
 
-        fileInput.addEventListener('change', () => {
+                submit.addEventListener('click', () => {
 
-        const fr = new FileReader();
+                    if (fileInput.files.length != 0) {
 
-        fr.readAsArrayBuffer(fileInput.files[0]);
-        
-        fr.addEventListener('load', () => {
+                        let file = fileInput.files[0];
 
-            const buffer = fr.result;
-            let videoBlob = new Blob([new Uint8Array(buffer)], { type: 'video/mp4' });
-            let url = window.URL.createObjectURL(videoBlob);
-            source.src = url;
-            test.textContent = url;
-            video.load();
-        })
+                        const reader = new FileReader();
 
-    });
+                        reader.readAsArrayBuffer(file);
 
+                        reader.addEventListener('load', () => {
+                            const buffer = reader.result;
+                            // create a blob from file type
+                            let videoBlob = new Blob([new Uint8Array(buffer)], { type: file.type });
+                            let url = window.URL.createObjectURL(videoBlob);
 
-    </script>
+                            for (source of sources) {
+                                source.src = url;
+                            }
+
+                            video.load();
+                        })
+                    } else {
+                        alert("Please upload a file.");
+                        fileOutput.innerHTML = "File: No file selected";
+                    }
+                });
+
+            </script>
 
 </body>
 </html>

@@ -6,7 +6,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <script src="script.js"></script>
     <title>Video Player</title>
 </head>
 
@@ -29,46 +28,47 @@
             <source class="video-source" type="video/webm" src="" />
         </video>
     </div>
-            <script>
-                const video = document.querySelector("video");
-                const fileInput = document.querySelector('[type="file"]');
-                const submit = document.getElementById('submit');
-                const sources = document.getElementsByClassName("video-source");
-                const fileOutput = document.getElementById('output');
+    <script>
+        const video = document.querySelector("video");
+        const fileInput = document.querySelector('[type="file"]');
+        const submit = document.getElementById('submit');
+        const sources = document.getElementsByClassName("video-source");
+        const fileOutput = document.getElementById('output');
 
-                fileInput.addEventListener('change', () => {
-                    fileOutput.innerHTML = "File: " + fileInput.files[0].name;
-                })
+        fileInput.addEventListener('change', () => {
+            fileOutput.innerHTML = "File: " + fileInput.files[0].name;
+        })
 
-                submit.addEventListener('click', () => {
+        submit.addEventListener('click', () => {
 
-                    if (fileInput.files.length != 0) {
+            if (fileInput.files.length != 0) {
 
-                        let file = fileInput.files[0];
+                let file = fileInput.files[0];
 
-                        const reader = new FileReader();
+                const reader = new FileReader();
 
-                        reader.readAsArrayBuffer(file);
+                reader.readAsArrayBuffer(file);
 
-                        reader.addEventListener('load', () => {
-                            const buffer = reader.result;
-                            // create a blob from file type
-                            let videoBlob = new Blob([new Uint8Array(buffer)], { type: file.type });
-                            let url = window.URL.createObjectURL(videoBlob);
+                reader.addEventListener('load', () => {
+                    const buffer = reader.result;
+                    // create a blob from file type
+                    let videoBlob = new Blob([new Uint8Array(buffer)], { type: file.type });
+                    let url = window.URL.createObjectURL(videoBlob);
 
-                            for (source of sources) {
-                                source.src = url;
-                            }
-
-                            video.load();
-                        })
-                    } else {
-                        alert("Please upload a file.");
-                        fileOutput.innerHTML = "File: No file selected";
+                    for (source of sources) {
+                        source.src = url;
                     }
-                });
 
-            </script>
+                    video.load();
+                })
+            } else {
+                alert("Please upload a file.");
+                fileOutput.innerHTML = "File: No file selected";
+            }
+        });
+
+    </script>
 
 </body>
+
 </html>
